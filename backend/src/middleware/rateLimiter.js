@@ -1,8 +1,8 @@
 import rateLimit from "express-rate-limit";
 
-const limiter = rateLimit({
+export const limiter = rateLimit({
   windowMs: 1 * 60 * 1000, // 1 minute
-  max: 5, // 5 requests per IP
+  max: 10, // 10 requests per IP
 
   standardHeaders: true,
   legacyHeaders: false,
@@ -12,4 +12,11 @@ const limiter = rateLimit({
   },
 });
 
-export default limiter;
+export const createNoteLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 5,
+  message: {
+    error: "Too many note creation attempts",
+  },
+});
+
