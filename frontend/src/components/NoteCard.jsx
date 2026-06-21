@@ -3,13 +3,9 @@ import { Link } from 'react-router-dom';
 import { formatDate } from '../lib/utils';
 import api from "../lib/axios";
 import { toast } from 'react-hot-toast';
-import { useState } from 'react';
+
 ;
-const NoteCard = ({ note}) => {
-
-  const [ notes, setNotes ] = useState([]);
-
-
+const NoteCard = ({ note, setNotes}) => {
 
   const handleDelete = async(e, id) => {
     e.preventDefault();
@@ -21,17 +17,22 @@ const NoteCard = ({ note}) => {
 
     try{
       await api.delete(`/notes/${note._id}`);
+
       setNotes((prev) => prev.filter((note) => note._id !== id));
+
       toast.success("Note deleted successfully")
+     
 
     }catch(error){
+      
       console.log("Error in handleDelete", error);
+
       toast.error("Failed to delete note");
     }
   }
 
 
-  return <Link to={`/note/${note._id}`}
+  return <Link to={`/notes/${note._id}`}
   className="card bg-base-100 shadow-md hover::shadow-lg transition-shadow duration-300
   border border-t-4 border-solid border-primary rounded-lg p-4"
   >

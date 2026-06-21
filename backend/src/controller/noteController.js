@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import * as noteService from "../services/noteServices.js";
 
 export const createNote = async (req, res) => {
@@ -72,20 +73,18 @@ export const updateNote = async (req, res) => {
 
 export const deleteNote = async (req, res) => {
   try {
-    const { id } = req.params;
+    console.log("DELETE ID:", req.params.id);
 
-    if (!mongoose.Types.ObjectId.isValid(id)) {
-      return res.status(400).json({ error: "Invalid note ID" });
-    }
+    const deleted = await noteService.deleteNote(req.params.id);
 
-    const deletedNote = await noteService.deleteNote(id);
-
-    if (!deletedNote) {
+    if (!deleted) {
       return res.status(404).json({ error: "Note not found" });
     }
 
     res.json({ message: "Deleted successfully" });
+
   } catch (error) {
-    res.status(500).json({ error: "Failed to delete note" });
+    console.log("DELETE ERROR:", error);
+    res.status(500).json({ error: "Server error" });
   }
 };
